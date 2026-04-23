@@ -7,7 +7,7 @@ def test_bbc_search_functionality():
     from selenium.webdriver.support import expected_conditions as EC
     from webdriver_manager.chrome import ChromeDriverManager
     from selenium.webdriver.common.keys import Keys
-
+    import time
 
     options = Options()
     options.add_argument("--start-maximized")
@@ -24,7 +24,7 @@ def test_bbc_search_functionality():
 
         search_button = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, ".sc-643c51a4-3.dcFqSm")))
         search_button.click()
-
+        time.sleep(1)
         search_input = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "input[type='text']")))
         assert search_input.is_displayed(), "❌ Search input not visible"
 
@@ -45,7 +45,7 @@ def test_bbc_search_functionality():
         search_button.click()
 
         search_input = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "input[type='text']")))
-
+        time.sleep(1)
         fake_keyword = "asdlkfjasldkfjalskdfj"
         search_input.send_keys(fake_keyword)
         search_input.send_keys(Keys.ENTER)
